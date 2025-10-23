@@ -74,3 +74,23 @@ constraint PkmaterialUsado primary key (nro_reclamo,cod_material),
 constraint fkMaterial foreign key (cod_material) references Material(cod_material),
 constraint fkReclamoMaterialUsado foreign key (nro_reclamo) references Reclamo(nro_reclamo) on delete cascade
 );
+
+drop table if exists `auditoria`;
+create table `auditoria` (
+	nro_reclamo integer,
+    fecha_eliminacion date,
+    usuario_db varchar(50)
+);
+DELIMITER $$
+create trigger audit
+after delete on Reclamo
+for each row
+begin
+	insert into auditoria (
+		nro_reclamo,
+        fecha_eliminacion,
+        usuario_db
+    ) values (OLD.nro_reclamo, NOW(), CURRENT_USER());
+end;
+$$
+DELIMITER ;
