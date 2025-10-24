@@ -3,7 +3,7 @@ Create database EmpresaDistribucionElectrica;
 use EmpresaDistribucionElectrica;
 drop table if exists `Usuario`;
 create table `Usuario`(
-nro_usuario integer primary key,
+nro_usuario integer primary key auto_increment,
 direccion varchar(20),
 tel varchar(20)
 );
@@ -12,6 +12,7 @@ create table `Empresa`(
 nro_usuario integer primary key,
 Capacidad integer,
 CUIT varchar(13),
+check (Capacidad > 0 and Capacidad < 50000),
 constraint fkUsuarioEmpresa foreign key (nro_usuario) references Usuario(nro_usuario) on delete cascade
 );
 drop table if exists `Persona`;
@@ -19,6 +20,7 @@ create table `Persona`(
 nro_usuario integer primary key,
 dni varchar(8) not null unique,
 NombreYApellido varchar(30),
+check (dni < 1000000000),
 constraint fkUsuarioPersona foreign key (nro_usuario) references Usuario(nro_usuario) on delete cascade
 );
 drop table if exists `Empleado`;
@@ -29,23 +31,23 @@ constraint fkPersonaEmpleado foreign key (nro_usuario) references Persona(nro_us
 );
 drop table if exists `Motivo`;
 create table `Motivo`(
-cod_motivo integer primary key,
+cod_motivo integer primary key auto_increment,
 descripcion varchar(100)
 );
 drop table if exists `Reclamo`;
 create table `Reclamo`(
-nro_reclamo integer primary key,
+nro_reclamo integer primary key auto_increment,
 fecha date,
 hora time,
 fecha_resolucion date,
 nro_usuario integer,
 cod_motivo integer,
-constraint fkUsuarioReclamo foreign key (nro_usuario) references Usuario(nro_usuario) on delete restrict,
+constraint fkUsuarioReclamo foreign key (nro_usuario) references Usuario(nro_usuario) on delete cascade,
 constraint fkMotivoReclamo foreign key (cod_motivo) references Motivo(cod_motivo)
 );
 drop table if exists `Material`;
 create table `Material`(
-cod_material integer primary key,
+cod_material integer primary key auto_increment,
 descripcion varchar(100)
 );
 drop table if exists `Rellamado`;
