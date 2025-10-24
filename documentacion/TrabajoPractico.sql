@@ -12,7 +12,7 @@ create table `Empresa`(
 nro_usuario integer primary key,
 Capacidad integer,
 CUIT varchar(13),
-check (Capacidad > 0 and Capacidad < 50000),
+constraint checkCapacidad check (Capacidad > 0 and Capacidad < 50000),
 constraint fkUsuarioEmpresa foreign key (nro_usuario) references Usuario(nro_usuario) on delete cascade
 );
 drop table if exists `Persona`;
@@ -20,7 +20,7 @@ create table `Persona`(
 nro_usuario integer primary key,
 dni varchar(8) not null unique,
 NombreYApellido varchar(30),
-check (dni < 1000000000),
+constraint checkDni check (dni < 1000000000),
 constraint fkUsuarioPersona foreign key (nro_usuario) references Usuario(nro_usuario) on delete cascade
 );
 drop table if exists `Empleado`;

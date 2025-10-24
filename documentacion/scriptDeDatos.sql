@@ -44,7 +44,6 @@ VALUES (10,15000, '30-71001234-5'),
        (14,1000, '30-71122334-4'),
        (15,12000, '30-68901234-7');
 
-select * from Usuario;
 -- Insertamos los materiales
 INSERT INTO Material (descripcion)
 VALUES ('Fusible 15A tipo T'),
