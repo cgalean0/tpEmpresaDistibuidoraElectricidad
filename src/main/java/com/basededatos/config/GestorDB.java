@@ -25,8 +25,15 @@ public class GestorDB {
         }
     }
 
-    public Connection getConecction() throws SQLException{
-        Connection conn = DriverManager.getConnection(url, user, passw);
+    public Connection getConnection() throws SQLException{
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            System.out.println("ERROR CRITICO: ¡No se encontró la clase del Driver de MySQL!");
+            e.printStackTrace();
+            throw new SQLException("Driver class not found", e);
+        }
+        Connection conn = DriverManager.getConnection(this.url, this.user, this.passw);
         System.out.println("Connection Successful!!");
         return conn;
     }
