@@ -5,6 +5,11 @@
   <artifactId>tpEmpresaDistribuidoraElectricidad</artifactId>
   <packaging>jar</packaging>
   <version>1.0-SNAPSHOT</version>
+  <properties>
+      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+      <maven.compiler.source>8</maven.compiler.source>
+      <maven.compiler.target>8</maven.compiler.target>
+  </properties>
   <name>tpEmpresaDistribuidoraElectricidad</name>
   <url>http://maven.apache.org</url>
   <dependencies>
