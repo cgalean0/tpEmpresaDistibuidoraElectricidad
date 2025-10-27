@@ -25,14 +25,18 @@ public class App {
           scanner.nextLine();
           switch (option) {
             case 1:
-              boolean exito = usuarioDAO.insertarUsuario(scanner);
-                  if (!exito) {
+              boolean exitoUsuario = usuarioDAO.insertarUsuario(scanner);
+                  if (!exitoUsuario) {
                       System.out.println("\nPresiona Enter para volver al menú...");
                       scanner.nextLine();
                   }
               break;
             case 2:
-              reclamoDAO.elimarReclamo(scanner);
+              boolean exitoReclamo = reclamoDAO.elimarReclamo(scanner);
+                  if (!exitoReclamo) {
+                      System.out.println("\nPresiona Enter para volver al menú...");
+                      scanner.nextLine();
+                  }
               break;
             case 3:
               reclamoDAO.listarReclamos(scanner);
