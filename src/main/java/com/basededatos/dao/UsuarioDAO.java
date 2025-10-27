@@ -70,7 +70,7 @@ public class UsuarioDAO {
           filasAfectadas = sentencePerson.executeUpdate();
           if (filasAfectadas <= 0)
             throw new SQLException("Error al insertar una Persona. Cancelando transaccion!");
-          System.out.println("La persona Ingresada es un Empleado(1)?.");
+          System.out.println("La persona Ingresada es un Empleado?.");
           System.out.println("Seleccione (1) para sí, (0) finalizar.");
           int election = scan.nextInt();
           scan.nextLine();
