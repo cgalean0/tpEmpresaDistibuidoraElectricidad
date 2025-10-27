@@ -18,13 +18,12 @@ public class UsuarioDAO {
    * Este usuario debe ser especificado por el usuario del programa
    * si es Persona o empresa.
    */
-  public void insertarUsuario(Scanner scan) {
+  public boolean insertarUsuario(Scanner scan) {
     Long lastIdAdded = null;
     PreparedStatement sentenceUser = null;
     PreparedStatement sentenceEmployed = null;
     PreparedStatement sentenceCompany = null;
     PreparedStatement sentencePerson = null;
-    scan.nextLine();
     try {
       this.db.setAutoCommit(false);
       // Consumimos los datos desde la terminal.
@@ -118,20 +117,23 @@ public class UsuarioDAO {
           throw new SQLException("Opción de usuario (" + choice + ") no válida.");
       }
       this.db.commit();
+      return true;
     } catch (SQLException e) {
       // Imprime el error ORIGINAL que causó el fallo
       System.out.println("ERROR DE TRANSACCIÓN: " + e.getMessage());
 
       try {
           // Intenta deshacer los cambios
-          System.out.println("Intentando rollback...");
+          System.out.println("Haciendo rollback...");
           this.db.rollback();
           System.out.println("Rollback completado.");
+          System.out.println("No se modifico la Base de datos");
       } catch (SQLException e_rb) {
           // Si hasta el rollback falla, informa este error crítico
           System.out.println("ERROR CRÍTICO: Falló el rollback.");
           e_rb.printStackTrace();
       }
+      return false;
     } finally {
       try {
         if (sentencePerson != null) sentencePerson.close();

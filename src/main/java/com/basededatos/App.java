@@ -19,11 +19,17 @@ public class App {
 
         boolean salir = false;
         while (!salir) {
+          limpiarPantalla();
           mostrarMenu();
           int option = scanner.nextInt();
+          scanner.nextLine();
           switch (option) {
             case 1:
-              usuarioDAO.insertarUsuario(scanner);
+              boolean exito = usuarioDAO.insertarUsuario(scanner);
+                  if (!exito) {
+                      System.out.println("\nPresiona Enter para volver al menú...");
+                      scanner.nextLine();
+                  }
               break;
             case 2:
               reclamoDAO.elimarReclamo(scanner);
@@ -50,7 +56,6 @@ public class App {
    * Mostramos un menú de opciones para el usuario del programa.
    */
   public static void mostrarMenu() {
-    limpiarPantalla();
     System.out.println("\n" + //
             "\n" + //
             "╔╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╗\n" + //
