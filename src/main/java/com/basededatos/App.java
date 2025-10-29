@@ -39,7 +39,11 @@ public class App {
                   }
               break;
             case 3:
-              reclamoDAO.listarReclamos(scanner);
+              boolean exitoListaReclamo = reclamoDAO.listarReclamos(scanner);
+              if (exitoListaReclamo) {
+                  System.out.println("Presiona Enter para volver al menú...");
+                  scanner.nextLine();
+              }
               break;
             case 4:
               salir = true;

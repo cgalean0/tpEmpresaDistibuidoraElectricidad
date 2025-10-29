@@ -20,7 +20,7 @@ public class ReclamoDAO {
      * Método el cual nos permite ver el listado de reclamos
      * de un usuario del servicio.
      */
-    public void listarReclamos(Scanner scanner) {
+    public boolean listarReclamos(Scanner scanner) {
 
         ResultSet set = null;
         Statement sentence = null;
@@ -42,10 +42,10 @@ public class ReclamoDAO {
                 System.out.println("Fecha de Creación: " + fecha);
                 System.out.println("Fecha de Resolución: " + (fechaRes != null ? fechaRes : "PENDIENTE"));
             }
-        
+            return true;
         }catch(SQLException e){
             System.out.println("Ocurrio un error al listar los reclamos: " + e.getMessage());
-
+            return false;
         } finally{
             try {
                 if (sentence != null) {
