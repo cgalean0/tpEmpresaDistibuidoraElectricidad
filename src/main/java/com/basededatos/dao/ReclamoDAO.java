@@ -1,7 +1,10 @@
 package com.basededatos.dao;
 
+import java.sql.Statement;
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Scanner;
 /**
@@ -18,8 +21,43 @@ public class ReclamoDAO {
      * de un usuario del servicio.
      */
     public void listarReclamos(Scanner scanner) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'listarReclamos'");
+
+        ResultSet set = null;
+        Statement sentence = null;
+        try{
+
+            sentence = this.db.createStatement();
+            set = sentence.executeQuery("SELECT * FROM Reclamo");
+            while(set.next()){
+                int nroReclamo = set.getInt("nro_reclamo");
+                Date fecha = set.getDate("fecha");
+                Date fechaRes = set.getDate("fecha_resolucion");
+                int nroUsuario = set.getInt("nro_usuario");
+                int codMotivo = set.getInt("cod_motivo");
+
+                System.out.println("----------------------------------------");
+                System.out.println("RECLAMO N°: " + nroReclamo + 
+                   " | Usuario: " + nroUsuario + 
+                   " | Motivo: " + codMotivo);
+                System.out.println("Fecha de Creación: " + fecha);
+                System.out.println("Fecha de Resolución: " + (fechaRes != null ? fechaRes : "PENDIENTE"));
+            }
+        
+        }catch(SQLException e){
+            System.out.println("Ocurrio un error al listar los reclamos: " + e.getMessage());
+
+        } finally{
+            try {
+                if (sentence != null) {
+                    sentence.close();
+                }
+                if(set != null){
+                    set.close();
+                }
+            } catch (Exception e) {
+                e.getMessage();
+            }
+        }
     }
 
     /**
