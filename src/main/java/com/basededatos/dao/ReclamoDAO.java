@@ -1,6 +1,7 @@
 package com.basededatos.dao;
 
 import java.sql.Statement;
+import java.sql.Time;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -23,23 +24,55 @@ public class ReclamoDAO {
     public boolean listarReclamos(Scanner scanner) {
 
         ResultSet set = null;
-        Statement sentence = null;
+        PreparedStatement sentence = null;
+        PreparedStatement checkUser = null;
+        int usuario;
         try{
 
-            sentence = this.db.createStatement();
-            set = sentence.executeQuery("SELECT * FROM Reclamo");
+            System.out.println("Porfavor ingrese el numero del usuario del cual listar sus reclamos: ");
+            usuario = scanner.nextInt();
+
+            String sqlCheck = "SELECT 1 FROM Usuario WHERE nro_usuario = ?";
+            checkUser = this.db.prepareStatement(sqlCheck);
+            checkUser.setInt(1, usuario);
+            ResultSet userSet = checkUser.executeQuery();
+
+            if (!userSet.next()) { 
+            System.out.println("El número de usuario ingresado no existe.");
+            return false;
+            }
+
+            userSet.close();
+            checkUser.close();
+
+            String sqlUsuario = ("SELECT r.nro_reclamo,r.fecha,r.hora,r.fecha_resolucion,r.nro_usuario,r.cod_motivo,COUNT(re.nro_rellamado) AS cant_rellamados\n" + //
+                                "FROM Reclamo r\n" + //
+                                "LEFT JOIN Rellamado re ON r.nro_reclamo = re.nro_reclamo WHERE r.nro_usuario = ? \n" + //
+                                "GROUP BY r.nro_reclamo,r.fecha,r.hora,r.fecha_resolucion,r.nro_usuario,r.cod_motivo");
+
+            sentence = this.db.prepareStatement(sqlUsuario);
+            sentence.setInt(1, usuario);
+            if(sentence.equals(null)){
+                throw new SQLException("nro de usuario invalido");
+            }
+            set = sentence.executeQuery();
+
             while(set.next()){
                 int nroReclamo = set.getInt("nro_reclamo");
                 Date fecha = set.getDate("fecha");
                 Date fechaRes = set.getDate("fecha_resolucion");
                 int nroUsuario = set.getInt("nro_usuario");
                 int codMotivo = set.getInt("cod_motivo");
+                Time hora = set.getTime("hora");
+                int cantRellamados = set.getInt("cant_rellamados");
 
                 System.out.println("----------------------------------------");
                 System.out.println("RECLAMO N°: " + nroReclamo + 
                    " | Usuario: " + nroUsuario + 
                    " | Motivo: " + codMotivo);
                 System.out.println("Fecha de Creación: " + fecha);
+                System.out.println("Hora en la que se realizo el reclamo: " + hora);
+                System.out.println("Cantidad de rellamados que tuvo: " + cantRellamados);
                 System.out.println("Fecha de Resolución: " + (fechaRes != null ? fechaRes : "PENDIENTE"));
             }
             return true;
