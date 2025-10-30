@@ -1,0 +1,16 @@
+a)Devolver por cada reclamo, el detalle de materiales utilizados para
+solucionarlo, si un reclamo no uso materiales, listarlo también.
+
+SELECT nro_reclamo, cod_material, descripcion FROM Reclamo
+NATURAL LEFT JOIN materialUsado NATURAL JOIN Material ORDER BY nro_reclamo;
+
+b) Devolver los usuarios que tienen más de un reclamo.
+
+SELECT nro_usuario, COUNT(nro_reclamo) FROM Usuario NATURAL JOIN Reclamo 
+GROUP BY nro_usuario HAVING COUNT(nro_reclamo) > 1;
+
+c) Listado de reclamos que fueron asignados a más de un empleado de
+mantenimiento.
+
+SELECT nro_reclamo, COUNT(nro_usuario) FROM Reclamo NATURAL JOIN tieneDerivado
+GROUP BY nro_reclamo HAVING COUNT(nro_usuario) > 1
