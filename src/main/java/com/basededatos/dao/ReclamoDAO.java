@@ -31,7 +31,7 @@ public class ReclamoDAO {
 
             System.out.println("Porfavor ingrese el numero del usuario del cual listar sus reclamos: ");
             usuario = scanner.nextInt();
-
+            scanner.nextLine();
             String sqlCheck = "SELECT 1 FROM Usuario WHERE nro_usuario = ?";
             checkUser = this.db.prepareStatement(sqlCheck);
             checkUser.setInt(1, usuario);
@@ -74,6 +74,7 @@ public class ReclamoDAO {
                 System.out.println("Hora en la que se realizo el reclamo: " + hora);
                 System.out.println("Cantidad de rellamados que tuvo: " + cantRellamados);
                 System.out.println("Fecha de Resolución: " + (fechaRes != null ? fechaRes : "PENDIENTE"));
+                System.out.println("----------------------------------------");
             }
             return true;
         }catch(SQLException e){
